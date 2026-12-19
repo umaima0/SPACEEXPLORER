@@ -6,34 +6,26 @@
   <title>Mission Control: Space Explorer 2.0</title>
   <meta name="description" content="NASA/ESA-grade mission control dashboard for managing space operations, crew, and discoveries.">
 
-<<<<<<< HEAD
-  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
-=======
   <!-- External Libraries (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
   <!-- Stylesheets -->
->>>>>>> upstream/main
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/accessibility.css">
   <link rel="stylesheet" href="styles/pages.css">
   <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/prototype.css">
+  <link rel="stylesheet" href="styles/graphics3d.css">
+  <link rel="stylesheet" href="styles/graphics2d.css?v=orbit-controls-20261219-3">
+  <link rel="stylesheet" href="styles/c3-effects.css">
+  <link rel="stylesheet" href="styles/a1-interaction.css">
+  <link rel="stylesheet" href="styles/c4-bezier.css">
 </head>
 <body>
-
-<<<<<<< HEAD
-<div id="tsparticles"></div>
-
-<div id="toast-container"></div>
-
-<div id="app">
-
-=======
-<!-- Particle star field background -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- Star field background container (drawn by starfield.js) -->
 <div id="tsparticles"></div>
 
 <!-- Toast container -->
@@ -43,7 +35,6 @@
 <div id="app">
 
   <!-- ── Sidebar ── -->
->>>>>>> upstream/main
   <aside id="sidebar" role="navigation" aria-label="Main navigation">
     <div class="sidebar-logo">
       <div class="sidebar-logo-icon">
@@ -52,11 +43,9 @@
       <span class="sidebar-logo-text">MISSION CTRL</span>
     </div>
 
-    <nav class="sidebar-nav">
-<<<<<<< HEAD
-=======
-      <!-- 1. Dashboard -->
->>>>>>> upstream/main
+    <nav class="sidebar-nav" aria-label="Categorized Mission Control Navigation">
+      <!-- GROUP 1: Operations & Command -->
+      <div class="nav-group-label">OPERATIONS</div>
       <button class="nav-item active" data-page="dashboard" aria-label="Mission Control Dashboard">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -66,10 +55,6 @@
         </div>
         <span class="nav-label">Mission Control</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 2. Missions -->
->>>>>>> upstream/main
       <button class="nav-item" data-page="missions" aria-label="Active Missions">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -78,10 +63,6 @@
         </div>
         <span class="nav-label">Active Missions</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 3. Crew -->
->>>>>>> upstream/main
       <button class="nav-item" data-page="crew" aria-label="Crew Roster">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -91,10 +72,18 @@
         </div>
         <span class="nav-label">Crew Roster</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 4. Discoveries -->
->>>>>>> upstream/main
+      <button class="nav-item" data-page="launches" aria-label="Live Launches">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2c0 0-4 5-4 11h8c0-6-4-11-4-11z"/><path d="M8 13l-2 5h12l-2-5"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <span class="nav-label">Live Launches</span>
+      </button>
+
+      <!-- GROUP 2: Science & Logs -->
+      <div class="nav-group-label">SCIENCE &amp; LOGS</div>
       <button class="nav-item" data-page="discoveries" aria-label="Discovery Log">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -104,10 +93,6 @@
         </div>
         <span class="nav-label">Discovery Log</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 5. Observations -->
->>>>>>> upstream/main
       <button class="nav-item" data-page="observations" aria-label="Observation Log">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -118,35 +103,6 @@
         </div>
         <span class="nav-label">Observation Log</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 6. Launches -->
->>>>>>> upstream/main
-      <button class="nav-item" data-page="launches" aria-label="Live Launches">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2c0 0-4 5-4 11h8c0-6-4-11-4-11z"/><path d="M8 13l-2 5h12l-2-5"/>
-            <line x1="12" y1="18" x2="12" y2="22"/>
-          </svg>
-        </div>
-        <span class="nav-label">Live Launches</span>
-      </button>
-<<<<<<< HEAD
-=======
-      <!-- 7. Leaderboard -->
->>>>>>> upstream/main
-      <button class="nav-item" data-page="leaderboard" aria-label="Leaderboard">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="3" y="12" width="4" height="9"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="5" width="4" height="16"/>
-          </svg>
-        </div>
-        <span class="nav-label">Leaderboard</span>
-      </button>
-<<<<<<< HEAD
-=======
-      <!-- 8. Search -->
->>>>>>> upstream/main
       <button class="nav-item" data-page="search" aria-label="Search and Database">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -155,10 +111,17 @@
         </div>
         <span class="nav-label">Search &amp; DB</span>
       </button>
-<<<<<<< HEAD
-=======
-      <!-- 9. Login -->
->>>>>>> upstream/main
+
+      <!-- GROUP 3: Community & Access -->
+      <div class="nav-group-label">EXPLORERS</div>
+      <button class="nav-item" data-page="leaderboard" aria-label="Leaderboard">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="12" width="4" height="9"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="5" width="4" height="16"/>
+          </svg>
+        </div>
+        <span class="nav-label">Leaderboard</span>
+      </button>
       <button class="nav-item" data-page="login" aria-label="Login and Profile">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -168,38 +131,47 @@
         </div>
         <span class="nav-label">Login / Profile</span>
       </button>
+
+      <!-- GROUP 4: System & Labs -->
+      <div class="nav-group-label">SYSTEM &amp; LABS</div>
+      <button class="nav-item" data-page="graphics3d" aria-label="3D graphics lab">
+        <div class="nav-icon">🪐</div>
+        <span class="nav-label">3D Graphics Lab</span>
+      </button>
+      <button class="nav-item" data-page="prototype" aria-label="Prototype and design documentation">
+        <div class="nav-icon">📐</div>
+        <span class="nav-label">Prototype</span>
+      </button>
+      <button class="nav-item" data-page="settings" aria-label="Settings and Accessibility">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <span class="nav-label">Settings</span>
+      </button>
     </nav>
 
     <div class="sidebar-version">v2.0.0 · SPACEEXPLORER</div>
   </aside>
 
-<<<<<<< HEAD
-  <div id="main-container">
-
-=======
   <!-- ── Main Container ── -->
   <div id="main-container">
 
     <!-- Header Bar -->
->>>>>>> upstream/main
     <header id="header">
       <div class="header-left">
         <span id="page-title">Mission Control Dashboard</span>
         <span class="header-breadcrumb">/ SPACE EXPLORER 2.0</span>
       </div>
       <div class="header-right">
-<<<<<<< HEAD
-=======
         <!-- Mission Clock -->
->>>>>>> upstream/main
         <div class="mission-clock" aria-label="Mission elapsed time">
           <span class="mission-clock-label">MET</span>
           <span id="mission-clock-value" class="mono">000:00:00:00</span>
         </div>
-<<<<<<< HEAD
-=======
         <!-- Notifications -->
->>>>>>> upstream/main
         <button class="notif-btn" aria-label="Notifications">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -207,33 +179,22 @@
           </svg>
           <span class="notif-badge"></span>
         </button>
-<<<<<<< HEAD
-=======
         <!-- User Avatar -->
->>>>>>> upstream/main
         <div class="user-avatar" aria-label="User profile" title="Commander · Mission Director">MC</div>
       </div>
     </header>
 
-<<<<<<< HEAD
-    <main id="main-content">
-      
-=======
     <!-- Main Content Scroll Area -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
       <!-- ═══ PAGE 1: Dashboard ═══ -->
->>>>>>> upstream/main
       <div id="page-dashboard" class="page">
         <div class="page-header">
           <h1 class="glow-text">Mission Control Dashboard</h1>
           <p>Space Explorer 2.0 — Integrated Operations Platform</p>
         </div>
 
-<<<<<<< HEAD
-=======
         <!-- Stat Cards Row -->
->>>>>>> upstream/main
         <div class="dashboard-stats">
           <div class="card card-brackets stat-card">
             <div class="stat-icon-wrap" style="background:rgba(0,212,255,0.12)">
@@ -285,10 +246,7 @@
           </div>
         </div>
 
-<<<<<<< HEAD
-=======
         <!-- Live Mission Feed -->
->>>>>>> upstream/main
         <div style="margin-bottom:var(--space-xl)">
           <div class="live-feed-header">
             <span class="section-title" style="flex:1">🚀 Live Mission Feed</span>
@@ -297,29 +255,19 @@
           <div class="h-scroll" id="mission-feed"></div>
         </div>
 
-<<<<<<< HEAD
-        <div class="dashboard-bottom">
-=======
         <!-- Bottom Row -->
         <div class="dashboard-bottom">
           <!-- Discovery Chart -->
->>>>>>> upstream/main
           <div class="card card-brackets">
             <div class="section-title">🔬 Discoveries by Type</div>
             <div style="height:220px;position:relative"><canvas id="discovery-chart"></canvas></div>
           </div>
-<<<<<<< HEAD
-=======
           <!-- Timeline -->
->>>>>>> upstream/main
           <div class="card card-brackets">
             <div class="section-title">📅 Recent Activity</div>
             <div id="dash-timeline"></div>
           </div>
-<<<<<<< HEAD
-=======
           <!-- Mini Crew -->
->>>>>>> upstream/main
           <div class="card card-brackets">
             <div class="section-title" style="margin-bottom:var(--space-sm)">👨‍🚀 Crew Status</div>
             <div id="dash-crew"></div>
@@ -328,10 +276,7 @@
         </div>
       </div>
 
-<<<<<<< HEAD
-=======
       <!-- ═══ PAGE 2: Missions ═══ -->
->>>>>>> upstream/main
       <div id="page-missions" class="page">
         <div class="page-header">
           <h1 class="glow-text">Active Missions</h1>
@@ -348,10 +293,7 @@
         <button class="fab" onclick="openAddMission()" aria-label="Add new mission" title="Add Mission">+</button>
       </div>
 
-<<<<<<< HEAD
-=======
       <!-- ═══ PAGE 3: Crew ═══ -->
->>>>>>> upstream/main
       <div id="page-crew" class="page">
         <div class="page-header">
           <h1 class="glow-text">Crew Roster</h1>
@@ -376,13 +318,9 @@
         <button class="fab" onclick="openAddAstronaut()" aria-label="Add astronaut" title="Add Astronaut">+</button>
       </div>
 
-<<<<<<< HEAD
-      <div id="page-discoveries" class="page">
-=======
       <!-- ═══ PAGE 4: Discoveries ═══ -->
       <div id="page-discoveries" class="page">
         <!-- Hero Banner -->
->>>>>>> upstream/main
         <div class="discoveries-hero">
           <div style="font-family:var(--font-heading);font-size:0.75rem;letter-spacing:0.15em;color:var(--text-secondary);margin-bottom:8px">TOTAL DISCOVERIES</div>
           <div class="discovery-count" id="total-discoveries">0</div>
@@ -393,10 +331,7 @@
         </div>
 
         <div class="discoveries-layout">
-<<<<<<< HEAD
-=======
           <!-- Filter Sidebar -->
->>>>>>> upstream/main
           <div class="filter-sidebar">
             <h3>Filter By Type</h3>
             <label class="filter-checkbox"><input type="checkbox" class="disc-type-cb" value="geological" checked> ⛰️ Geological</label>
@@ -408,118 +343,12 @@
             <h3>Search</h3>
             <input class="form-input" id="disc-search" placeholder="Title, location..." style="font-size:0.8rem" aria-label="Search discoveries">
           </div>
-<<<<<<< HEAD
-=======
           <!-- Discovery Cards (Masonry) -->
->>>>>>> upstream/main
           <div class="discoveries-grid" id="discoveries-grid"></div>
         </div>
         <button class="fab" onclick="openAddDiscovery()" aria-label="Log discovery" title="Log Discovery">+</button>
       </div>
 
-<<<<<<< HEAD
-      <div id="page-observations" class="page">
-        <div class="page-header">
-          <h1 class="glow-text">Observation Log</h1>
-          <p>Personal sky observations, deep-space journal, and real-time celestial coordinates</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg);">
-          
-          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-            
-                    <div class="card card-brackets" style="background: rgba(20,24,35,0.4); padding: var(--space-md); border: 1px solid var(--border-subtle); margin-bottom: var(--space-md);">
-              <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.1rem; margin-bottom: var(--space-sm); display: flex; align-items: center; gap: 8px;">
-                🌌 LIVE CELESTIAL RANGE VECTOR
-              </h3>
-              <p style="color: var(--text-dim); font-size: 0.75rem; font-family: var(--font-mono); margin-bottom: var(--space-md);">
-                STELLARIUM DATA CORE ROUTED TO VIEWPORT TELEMETRY
-              </p>
-              
-              <div class="viewport-telemetry-container" style="position: relative; width: 100%; height: 360px; background: #000; border: 1px solid var(--border-subtle); border-radius: 4px; overflow: hidden;">
-                <iframe 
-                  id="stellarium-viewport" 
-                  src="https://virtualsky.lco.global/embed/index.html?longitude=73.3035&latitude=33.2639&projection=stereo&constellations=true&constellationlabels=true&showposition=false&showdate=false&gradient=true" 
-                  style="width: 100%; height: 100%; border: none; overflow: hidden;"
-                  loading="lazy"
-                  allow="geolocation" 
-                  scrolling="no">
-                </iframe>
-              </div>
-            </div> <div class="card card-brackets" style="background: rgba(20,24,35,0.4); padding: var(--space-md); border: 1px solid var(--border-subtle);">
-              <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.1rem; margin-bottom: var(--space-xs);">
-                ✏️ RECORD NEW CELESTIAL ENCOUNTER
-              </h3>
-              <p style="color: var(--accent-primary); font-size: 0.7rem; font-family: var(--font-mono); margin-bottom: var(--space-md);">
-                TRANSMIT MISSION DATA DISCOVERY LOGS INTO THE FIELD ARRAY
-              </p>
-
-              <form id="obs-log-form" onsubmit="handleSaveObservation(event)" style="display: flex; flex-direction: column; gap: var(--space-sm);">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
-                  <div>
-                    <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">TARGET OBJECT *</label>
-                    <input type="text" id="obs-target" required placeholder="e.g., Orion Nebula (M42)" style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px;">
-                  </div>
-                  <div>
-                    <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">APPARATUS OPTICAL GEAR *</label>
-                    <input type="text" id="obs-equipment" required placeholder="e.g., 8-inch Dobson Reflector" style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px;">
-                  </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
-                  <div>
-                    <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">COORDINATES / POSITION LOG</label>
-                    <input type="text" id="obs-location" placeholder="Detecting telemetry location..." style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px;">
-                  </div>
-                  <div>
-                    <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">ATMOSPHERIC INDEX</label>
-                    <input type="text" id="obs-weather" placeholder="e.g., Clear Sky, Stable Seeing" style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px;">
-                  </div>
-                </div>
-
-                <div>
-                  <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">ASTROPHOTOGRAPHY LINK (IMAGE URL)</label>
-                  <input type="url" id="obs-photo" placeholder="https://images.unsplash.com/..." style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px;">
-                </div>
-
-                <div>
-                  <label style="display: block; font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-mono); margin-bottom: 4px;">FIELD DESCRIPTIVE ANALYSIS</label>
-                  <textarea id="obs-notes" rows="3" placeholder="Describe star clustering configurations or nebula visual features..." style="width: 100%; background: rgba(10,14,22,0.8); border: 1px solid var(--border-subtle); color: #fff; padding: 8px; font-size: 0.85rem; border-radius: 4px; resize: none; font-family: inherit;"></textarea>
-                </div>
-
-                <button type="submit" style="background: transparent; border: 1px solid var(--accent-primary); color: var(--accent-primary); padding: 10px; font-family: var(--font-mono); font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease; border-radius: 4px; margin-top: 4px; font-weight: bold;">
-                  ⚡ COMMIT JOURNAL ENTRY TO LOCAL DATA ARRAY
-                </button>
-              </form>
-            </div> </div> <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm);">
-              <div class="card" style="padding: var(--space-sm); text-align: center; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-mono);">TOTAL LOGS</div>
-                <div id="obs-stat-total" style="font-size: 1.4rem; font-weight: bold; color: var(--accent-primary);">0</div>
-              </div>
-              <div class="card" style="padding: var(--space-sm); text-align: center; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-mono);">FAVORITE TYPE</div>
-                <div id="obs-stat-fav" style="font-size: 1rem; font-weight: bold; color: #fff; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">—</div>
-              </div>
-              <div class="card" style="padding: var(--space-sm); text-align: center; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-mono);">CONDITIONS</div>
-                <div id="obs-stat-best" style="font-size: 1rem; font-weight: bold; color: #00ff88; margin-top: 4px;">0 excellent</div>
-              </div>
-            </div>
-
-            <div class="card card-brackets" style="background: rgba(20,24,35,0.4); padding: var(--space-md); border: 1px solid var(--border-subtle);">
-              <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.1rem; margin-bottom: var(--space-xs);">✨ VISIBLE TONIGHT SIGHTINGS</h3>
-              <ul id="tonights-targets-list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-xs);"></ul>
-            </div>
-
-            <div class="card card-brackets" style="background: rgba(20,24,35,0.2); padding: var(--space-md); border: 1px solid var(--border-subtle); flex-grow: 1;">
-              <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.1rem; margin-bottom: var(--space-md);">📒 JOURNAL SECTOR LOG MATRIX</h3>
-              <div id="obs-cards" style="max-height: 480px; overflow-y: auto; padding-right: 4px; display: grid; gap: var(--space-md);"></div>
-            </div>
-          </div> </div> <button class="fab" onclick="openAddObservation()" aria-label="Log observation" title="Log Observation">+</button>
-      </div> <div id="page-launches" class="page">
-
-=======
       <!-- ═══ PAGE 5: Observations ═══ -->
       <div id="page-observations" class="page">
         <div class="page-header">
@@ -583,15 +412,11 @@
 
       <!-- ═══ PAGE 6: Launches ═══ -->
       <div id="page-launches" class="page">
->>>>>>> upstream/main
         <div class="page-header">
           <h1 class="glow-text">Live Launches</h1>
           <p>Real-time launch tracking and mission schedules</p>
         </div>
-<<<<<<< HEAD
-=======
         <!-- Hero Countdown -->
->>>>>>> upstream/main
         <div class="launch-hero">
           <div class="launch-hero-mission" id="hero-mission-name">NEXT LAUNCH</div>
           <div class="countdown-display">
@@ -618,14 +443,6 @@
           <div class="launch-hero-rocket" id="hero-rocket">Loading launch data...</div>
         </div>
 
-<<<<<<< HEAD
-        <div class="section-title">Upcoming Launches</div>
-        <div class="launch-cards-grid" id="launch-cards"></div>
-
-        <div class="section-title" style="margin-top:var(--space-xl)">Recent Launches</div>
-        <div class="h-scroll" id="recent-launches"></div>
-
-=======
         <!-- Launch Cards -->
         <div class="section-title">Upcoming Launches</div>
         <div class="launch-cards-grid" id="launch-cards"></div>
@@ -635,7 +452,6 @@
         <div class="h-scroll" id="recent-launches"></div>
 
         <!-- Launch Calendar -->
->>>>>>> upstream/main
         <div class="launch-calendar" style="margin-top:var(--space-xl)">
           <div class="cal-header">
             <span class="cal-title" id="cal-month-title">March 2026</span>
@@ -644,43 +460,30 @@
         </div>
       </div>
 
-<<<<<<< HEAD
-=======
       <!-- ═══ PAGE 7: Leaderboard ═══ -->
->>>>>>> upstream/main
       <div id="page-leaderboard" class="page">
         <div class="page-header">
           <h1 class="glow-text">Explorer Leaderboard</h1>
           <p>Top mission commanders and space explorers</p>
         </div>
 
-<<<<<<< HEAD
-        <div class="podium-section">
-=======
         <!-- Podium -->
         <div class="podium-section">
           <!-- 2nd -->
->>>>>>> upstream/main
           <div class="podium-place podium-place-2" id="podium-2">
             <div class="podium-avatar">🥈</div>
             <div class="podium-username">—</div>
             <div class="podium-pts">0 pts</div>
             <div class="podium-base">2</div>
           </div>
-<<<<<<< HEAD
-=======
           <!-- 1st -->
->>>>>>> upstream/main
           <div class="podium-place podium-place-1" id="podium-1">
             <div class="podium-avatar">🏆</div>
             <div class="podium-username">—</div>
             <div class="podium-pts">0 pts</div>
             <div class="podium-base">1</div>
           </div>
-<<<<<<< HEAD
-=======
           <!-- 3rd -->
->>>>>>> upstream/main
           <div class="podium-place podium-place-3" id="podium-3">
             <div class="podium-avatar">🥉</div>
             <div class="podium-username">—</div>
@@ -689,10 +492,7 @@
           </div>
         </div>
 
-<<<<<<< HEAD
-=======
         <!-- Rankings Table -->
->>>>>>> upstream/main
         <div class="card card-brackets" style="padding:0;overflow:hidden;margin-bottom:var(--space-xl)">
           <div class="data-table-wrap" style="border:none">
             <table class="data-table">
@@ -711,17 +511,11 @@
           </div>
         </div>
 
-<<<<<<< HEAD
-        <div class="section-title">Achievement Badges</div>
-        <div class="achievements-grid" id="achievements-grid" style="margin-bottom:var(--space-xl)"></div>
-
-=======
         <!-- Achievement Badges -->
         <div class="section-title">Achievement Badges</div>
         <div class="achievements-grid" id="achievements-grid" style="margin-bottom:var(--space-xl)"></div>
 
         <!-- Points System -->
->>>>>>> upstream/main
         <div class="points-system">
           <button class="points-system-header" id="pts-system-header" aria-expanded="false">
             <h3>How Points Are Earned</h3>
@@ -737,13 +531,9 @@
         </div>
       </div>
 
-<<<<<<< HEAD
-      <div id="page-search" class="page">
-=======
       <!-- ═══ PAGE 8: Search ═══ -->
       <div id="page-search" class="page">
         <!-- Search Hero -->
->>>>>>> upstream/main
         <div class="search-hero">
           <h1 class="glow-text">Search &amp; Database</h1>
           <div class="search-input-wrap">
@@ -761,10 +551,7 @@
 
         <div class="search-results-section" id="search-results"></div>
 
-<<<<<<< HEAD
-=======
         <!-- Database Tables -->
->>>>>>> upstream/main
         <div class="page-header" style="margin-top:var(--space-2xl)">
           <h2>Full Database</h2>
           <p>Browse, filter, sort, and export all data</p>
@@ -778,15 +565,10 @@
         <div id="db-table-container"></div>
       </div>
 
-<<<<<<< HEAD
-      <div id="page-login" class="page auth-page">
-        <div class="auth-card">
-=======
       <!-- ═══ PAGE 9: Login ═══ -->
       <div id="page-login" class="page auth-page">
         <div class="auth-card">
           <!-- Visual Side -->
->>>>>>> upstream/main
           <div class="auth-visual">
             <div class="auth-visual-icon">🚀</div>
             <div class="auth-visual-title">MISSION CONTROL</div>
@@ -797,20 +579,14 @@
               <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim)">SA-OPSEC CLEARANCE REQUIRED</div>
             </div>
           </div>
-<<<<<<< HEAD
-=======
           <!-- Form Side -->
->>>>>>> upstream/main
           <div class="auth-form-area">
             <div class="auth-toggle">
               <button class="auth-toggle-btn active" data-mode="login">Sign In</button>
               <button class="auth-toggle-btn" data-mode="register">Register</button>
             </div>
 
-<<<<<<< HEAD
-=======
             <!-- Login Form -->
->>>>>>> upstream/main
             <div id="login-form-fields">
               <form id="login-form" novalidate>
                 <div class="form-group">
@@ -834,10 +610,7 @@
               </form>
             </div>
 
-<<<<<<< HEAD
-=======
             <!-- Register Form -->
->>>>>>> upstream/main
             <div id="register-form-fields" class="hidden" style="display:none">
               <form id="register-form" novalidate>
                 <div class="form-group">
@@ -887,10 +660,21 @@
         </div>
       </div>
 
-<<<<<<< HEAD
-    </main></div></div><script src="scripts/data.js"></script>
-<script src="scripts/api.js"></script>
-=======
+      <!-- ═══ PAGE 10: Settings ═══ -->
+      <div id="page-settings" class="page">
+        <div id="settings-container"></div>
+      </div>
+
+      <!-- ═══ PAGE 11: Prototype & Design Docs ═══ -->
+      <div id="page-prototype" class="page">
+        <div id="prototype-container"></div>
+      </div>
+
+      <!-- ═══ PAGE 12: 3D Graphics Lab ═══ -->
+      <div id="page-graphics3d" class="page">
+        <div id="graphics3d-container"></div>
+      </div>
+
     </main><!-- /#main-content -->
   </div><!-- /#main-container -->
 </div><!-- /#app -->
@@ -899,129 +683,54 @@
 <!-- Data Layer -->
 <script src="scripts/data.js"></script>
 <script src="scripts/api.js"></script>
-<!-- Core -->
->>>>>>> upstream/main
+<!-- Core & 2D/3D Engines -->
+<script src="scripts/gfx2d-engine.js"></script>
+<script src="scripts/starfield.js"></script>
+<script src="scripts/orbitmap.js?v=orbit-controls-20261219-3"></script>
 <script src="scripts/components.js"></script>
 <script src="scripts/countdown.js"></script>
+<script src="scripts/c4-bezier.js"></script>
 <script src="scripts/charts.js"></script>
-<script src="scripts/router.js"></script>
-<<<<<<< HEAD
-=======
+<script src="scripts/gfx3d-engine.js"></script>
+<script defer src="scripts/a1-interaction.js"></script>
 <!-- Pages -->
->>>>>>> upstream/main
 <script src="scripts/pages/dashboard.js"></script>
 <script src="scripts/pages/missions.js"></script>
 <script src="scripts/pages/crew.js"></script>
 <script src="scripts/pages/discoveries.js"></script>
-<<<<<<< HEAD
-<script src="scripts/pages/observations.js"></script> 
-=======
 <script src="scripts/pages/observations.js"></script>
->>>>>>> upstream/main
 <script src="scripts/pages/launches.js"></script>
 <script src="scripts/pages/leaderboard.js"></script>
 <script src="scripts/pages/search.js"></script>
 <script src="scripts/pages/login.js"></script>
+<script src="scripts/pages/settings.js"></script>
+<script src="scripts/pages/graphics2d.js"></script>
+<script src="scripts/pages/prototype.js"></script>
 
-<<<<<<< HEAD
-<!-- <script>
-=======
+<script src="scripts/pages/graphics3d.js"></script>
+<!-- Router & Onboarding -->
+<script src="scripts/router.js"></script>
+<script src="scripts/onboarding.js"></script>
+
 <script>
->>>>>>> upstream/main
 // ══════════════════════════════════════════════
 // SpaceExplorer 2.0 — App Init
 // ══════════════════════════════════════════════
 
-// 1. Init tsParticles star field
-tsParticles.load("tsparticles", {
-  background: { color: { value: "transparent" } },
-  fpsLimit: 60,
-  particles: {
-    number: { value: 140, density: { enable: true, value_area: 900 } },
-    color: { value: ["#ffffff", "#00d4ff", "#00ffcc"] },
-    opacity: { value: 0.6, random: true, anim: { enable: true, speed: 0.3, opacity_min: 0.1 } },
-    size: { value: 1.8, random: true },
-    move: { enable: true, speed: 0.15, direction: "none", random: true, out_mode: "out" },
-    twinkle: { particles: { enable: true, frequency: 0.05, opacity: 1 } }
-  },
-  interactivity: {
-    events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" } },
-    modes: { grab: { distance: 120, links: { opacity: 0.15 } }, push: { quantity: 2 } }
-  },
-  detectRetina: true
-}).catch(() => console.warn('tsParticles failed to load — star field unavailable'));
-
-// 2. Start mission clock
+// 1. Start mission clock
 startMissionClock();
 
-// 3. Init router (shows dashboard)
+// 2. Init router (shows dashboard)
 initRouter();
 
-// 4. Sidebar hover: sync header offset (optional enhancement)
+// 3. Sidebar hover: sync header offset (optional enhancement)
 const sidebar = document.getElementById('sidebar');
 const header  = document.getElementById('header');
 if (sidebar && header) {
   sidebar.addEventListener('mouseenter', () => header.style.left = 'var(--sidebar-expanded)');
   sidebar.addEventListener('mouseleave', () => header.style.left = 'var(--sidebar-collapsed)');
-<<<<<<< HEAD
-}// 2. Start dynamic mission data clock and array checks
-
-startMissionClock();
-initHeroLaunchSequence(); // Simply replace startHeroCountdown() with this dynamic sequencer call
-</script> -->
-
-<script src="scripts/api/spaceDevs.js"></script> 
-  <script src="scripts/app.js"></script>
-
-  <script src="scripts/countdown.js"></script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      
-      // A. Init tsParticles star field
-      if (typeof tsParticles !== 'undefined') {
-        tsParticles.load("tsparticles", {
-          background: { color: { value: "transparent" } },
-          fpsLimit: 60,
-          particles: {
-            number: { value: 140, density: { enable: true, value_area: 900 } },
-            color: { value: ["#ffffff", "#00d4ff", "#00ffcc"] },
-            opacity: { value: 0.6, random: true, anim: { enable: true, speed: 0.3, opacity_min: 0.1 } },
-            size: { value: 1.8, random: true },
-            move: { enable: true, speed: 0.15, direction: "none", random: true, out_mode: "out" },
-            twinkle: { particles: { enable: true, frequency: 0.05, opacity: 1 } }
-          },
-          interactivity: {
-            events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" } },
-            modes: { grab: { distance: 120, links: { opacity: 0.15 } }, push: { quantity: 2 } }
-          },
-          detectRetina: true
-        }).catch(() => console.warn('tsParticles failed to load — star field unavailable'));
-      }
-
-      // B. Start mission clock & dynamic hero countdown tracker loops
-      if (typeof startMissionClock === 'function') startMissionClock();
-      if (typeof initHeroLaunchSequence === 'function') initHeroLaunchSequence();
-
-      // C. Init router (shows dashboard page segment)
-      if (typeof initRouter === 'function') initRouter();
-
-      // D. Sidebar hover: sync header offset positions dynamically
-      const sidebar = document.getElementById('sidebar');
-      const header  = document.getElementById('header');
-      if (sidebar && header) {
-        sidebar.addEventListener('mouseenter', () => header.style.left = 'var(--sidebar-expanded)');
-        sidebar.addEventListener('mouseleave', () => header.style.left = 'var(--sidebar-collapsed)');
-      }
-      
-    });
-  </script>
-</body>
-</html>
-=======
 }
 </script>
 
 </body>
 </html>
->>>>>>> upstream/main

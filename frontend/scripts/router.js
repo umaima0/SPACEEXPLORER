@@ -4,24 +4,17 @@
 
 const PAGES = {
   'dashboard':    { title: 'Mission Control Dashboard', module: () => initDashboard() },
-<<<<<<< HEAD
-  'missions':     { title: 'Active Missions',           module: () => initMissions() },
-  'crew':         { title: 'Crew Roster',                module: () => initCrew() },
-  'discoveries':  { title: 'Discovery Log',              module: () => initDiscoveries() },
-  
-  // 🌌 MODULE 2: Updated to point to our exact page initialization engine function
-  'observations': { title: 'Observation Log',            module: () => initObservationsPage() },
-  
-=======
   'missions':     { title: 'Active Missions',            module: () => initMissions() },
   'crew':         { title: 'Crew Roster',                module: () => initCrew() },
   'discoveries':  { title: 'Discovery Log',              module: () => initDiscoveries() },
   'observations': { title: 'Observation Log',            module: () => initObservations() },
->>>>>>> upstream/main
   'launches':     { title: 'Live Launches',              module: () => initLaunches() },
   'leaderboard':  { title: 'Leaderboard',                module: () => initLeaderboard() },
   'search':       { title: 'Search & Database',          module: () => initSearch() },
-  'login':        { title: 'Login / Register',           module: () => initLogin() }
+  'login':        { title: 'Login / Register',           module: () => initLogin() },
+  'settings':     { title: 'Settings & Accessibility',   module: () => initSettings() },
+  'prototype':    { title: 'Prototype & Design Docs',    module: () => initPrototype() },  // Module C1
+  'graphics3d':   { title: 'Graphics Lab (2D & 3D)',    module: () => initGraphics3D() }   // NEW (Module B4)
 };
 
 let currentPage = null;
@@ -40,11 +33,7 @@ function navigateTo(page) {
   }
 
   // Update nav — wait for exit to partly play
-<<<<<<< HEAD
-  setTimeout(async () => {
-=======
   setTimeout(() => {
->>>>>>> upstream/main
     // Show new page
     const newEl = document.getElementById(`page-${page}`);
     if (newEl) {
@@ -63,21 +52,8 @@ function navigateTo(page) {
 
     currentPage = page;
 
-<<<<<<< HEAD
-    // Clear any persistent page animation layout intervals when switching views
-    if (page !== 'launches' && window.activeLaunchesPageInterval) clearInterval(window.activeLaunchesPageInterval);
-    if (page !== 'dashboard' && window.activeDashboardInterval) clearInterval(window.activeDashboardInterval);
-
-    // Init page module smoothly handling asynchronous downlinks
-    try { 
-      await PAGES[page].module(); 
-    } catch(e) { 
-      console.warn('Telemetry page initialization exception caught:', e); 
-    }
-=======
     // Init page module
     try { PAGES[page].module(); } catch(e) { console.warn('Page init error:', e); }
->>>>>>> upstream/main
 
     // Scroll to top
     const main = document.getElementById('main-content');

@@ -297,7 +297,9 @@
 
 .page.active {
   display: block;
-  animation: page-enter var(--ease-normal) forwards;
+  opacity: 1;
+  transform: translateX(0);
+  animation: page-enter var(--ease-normal, 0.25s) ease forwards;
 }
 
 .page.exiting {
@@ -495,3 +497,33 @@
 }
 
 .fab:active { transform: scale(0.95) rotate(45deg); }
+
+/* Card-Sorted Sidebar Category Headers (Module B2) */
+.nav-group-label {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  padding: 10px 16px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 4px 10px;
+  transition: opacity 0.2s ease, height 0.2s ease, padding 0.2s ease;
+}
+.nav-group-label:first-child {
+  border-top: none;
+  margin-top: 0;
+}
+#sidebar:hover .nav-group-label,
+#sidebar:focus-within .nav-group-label {
+  opacity: 1;
+  height: auto;
+  padding: 10px 6px 4px;
+  margin: 6px 10px 2px;
+  border-top: 1px solid rgba(0, 212, 255, 0.12);
+}
