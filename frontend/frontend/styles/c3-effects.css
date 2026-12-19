@@ -1,0 +1,121 @@
+/* ============================================================
+   SpaceExplorer 2.0 — Module C3: Keyframes, Easing & C3 Stage
+   ============================================================ */
+
+@keyframes c3RocketLaunch {
+  0% {
+    transform: translate(-50%, 0) scale(1) rotate(0deg);
+  }
+  18% {
+    transform: translate(calc(-50% + 1.5px), -14px) scale(1.01) rotate(-0.8deg);
+  }
+  45% {
+    transform: translate(calc(-50% - 1px), -78px) scale(0.97) rotate(1.4deg);
+  }
+  78% {
+    transform: translate(-50%, -175px) scale(0.88) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate(-50%, -250px) scale(0.76) rotate(0deg);
+  }
+}
+
+@keyframes c3PlumePulse {
+  0%, 100% {
+    transform: translateX(-50%) scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateX(-50%) scaleY(1.22) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+.c3-effects-panel {
+  margin-top: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: var(--space-md);
+  background: rgba(8, 14, 28, 0.72);
+}
+
+.c3-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  background: #050814;
+}
+
+.c3-shader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.c3-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.c3-rocket-actor {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+  will-change: transform;
+}
+
+.c3-rocket-actor.launching {
+  animation-name: c3RocketLaunch;
+  animation-duration: 3.4s;
+  animation-timing-function: cubic-bezier(0.32, 0.04, 0.24, 1);
+  animation-fill-mode: forwards;
+}
+
+.c3-rocket-body {
+  font-size: 2.3rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.55));
+}
+
+.c3-exhaust-cone {
+  width: 14px;
+  height: 36px;
+  margin-top: -4px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #fff7c2 0%, #ff9d2e 45%, rgba(255, 68, 20, 0) 100%);
+  transform-origin: top center;
+  transform: translateX(-50%) scaleY(0.45);
+  opacity: 0.45;
+}
+
+.c3-rocket-actor.launching .c3-exhaust-cone {
+  animation: c3PlumePulse 0.14s ease-in-out infinite;
+}
+
+.c3-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: var(--space-sm);
+}
+
+.c3-meta-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+}

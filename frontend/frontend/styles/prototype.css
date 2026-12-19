@@ -1,0 +1,106 @@
+/* ============================================================
+   SpaceExplorer 2.0 — Module C1: Prototype page styles
+   Link this AFTER your other stylesheets.
+   ============================================================ */
+
+.proto-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-md, 16px) 0 var(--space-lg, 24px);
+}
+.proto-panel { display: block; }
+
+.proto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg, 24px);
+}
+.proto-card { padding: var(--space-lg, 20px); margin-bottom: var(--space-lg, 24px); }
+.proto-card p { color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; }
+.proto-list { margin: 0; padding-left: 1.1rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+.proto-note { font-size: 0.8rem; color: var(--text-dim, var(--text-secondary)); margin: 8px 0 var(--space-md, 16px); }
+.proto-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-lg, 24px); }
+.proto-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: var(--space-md, 16px); flex-wrap: wrap; }
+.proto-cap { font-family: var(--font-mono, monospace); font-size: 0.72rem; color: var(--accent-primary); margin-bottom: 8px; }
+
+/* Evolution timeline */
+.proto-timeline { position: relative; padding-left: 28px; border-left: 2px solid rgba(0, 212, 255, 0.3); }
+.proto-tl-item { position: relative; margin-bottom: var(--space-lg, 24px); }
+.proto-tl-item::before {
+  content: ''; position: absolute; left: -37px; top: 14px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg-primary, #03040a); border: 2px solid var(--accent-primary, #00d4ff);
+}
+.proto-tl-item.evolutionary::before { background: var(--accent-primary, #00d4ff); }
+.proto-tl-ver { font-family: var(--font-mono, monospace); color: var(--accent-primary); font-size: 0.8rem; margin-bottom: 4px; }
+.proto-tl-body { padding: var(--space-md, 16px); }
+.proto-tl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.proto-tl-head h3 { margin: 0; font-size: 1rem; }
+.proto-date { margin-left: auto; font-size: 0.72rem; color: var(--text-dim, var(--text-secondary)); font-family: var(--font-mono, monospace); }
+.proto-outcome { margin-bottom: 0; }
+
+/* Storyboard */
+.proto-story { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+.proto-frame {
+  position: relative; padding: 16px 12px 12px; min-height: 110px;
+  border: 1px dashed rgba(0, 212, 255, 0.45); border-radius: 8px;
+}
+.proto-frame-n {
+  position: absolute; top: -10px; left: 10px; padding: 0 8px;
+  background: var(--bg-primary, #03040a); color: var(--accent-primary);
+  font-family: var(--font-mono, monospace); font-size: 0.75rem;
+}
+.proto-frame p { margin: 0; }
+
+/* Sketch / wireframe / real trio */
+.proto-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg, 24px); }
+.proto-trio .proto-card { margin-bottom: 0; }
+.proto-img { width: 100%; border-radius: 6px; display: block; border: 1px solid rgba(0, 212, 255, 0.2); }
+.proto-ph {
+  display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; text-align: center;
+  min-height: 180px; padding: 16px; border: 1px dashed rgba(127, 160, 200, 0.5); border-radius: 6px;
+  color: var(--text-secondary); font-size: 0.8rem;
+}
+.proto-ph code { color: var(--accent-primary); word-break: break-all; }
+
+/* Wireframe (greyscale on purpose: no colour, no style, structure only) */
+.proto-wf-box { height: 220px; overflow: hidden; border-radius: 6px; background: #e9edf2; position: relative; }
+.proto-wf-box.big { height: 100%; }
+.wf-shell { display: flex; height: 100%; min-height: 220px; gap: 6px; padding: 6px; font-family: Arial, sans-serif; color: #4a5260; }
+.wf { background: #cfd5de; border-radius: 3px; font-size: 9px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+.wf-side { width: 28px; flex-direction: column; gap: 8px; justify-content: flex-start; padding-top: 10px; }
+.wf-side i { display: block; width: 14px; height: 14px; background: #9aa3b2; border-radius: 3px; }
+.wf-main { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wf-top { justify-content: space-between; height: 22px; background: #b9c1cd; }
+.wf-row { display: flex; gap: 6px; flex: 1; min-height: 0; }
+.wf-col2 { flex: 2; display: flex; flex-direction: column; gap: 4px; }
+.wf-col1 { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.wf-label { font-size: 9px; font-weight: 700; }
+.wf-stat { flex: 1; min-height: 34px; max-height: 46px; }
+.wf-card { flex: 1; }
+.wf-card.tall { min-height: 56px; }
+.wf-chart { flex: 1; background: #bfc7d3; }
+.wf-list { flex: 1; background: #d9dee6; }
+.wf-tabs { flex: 0 0 22px; align-items: center; font-size: 9px; }
+.wf-tabs span { padding: 3px 8px; background: #cfd5de; border-radius: 3px; }
+.wf-tabs b { margin-left: auto; padding: 3px 8px; background: #8f99a9; color: #fff; border-radius: 3px; }
+.wf-modal {
+  position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%);
+  background: #fff; border: 2px solid #8f99a9; padding: 10px 14px; border-radius: 4px;
+  font-size: 10px; color: #333; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Before/after slider */
+.proto-ba { position: relative; height: 340px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.3); background: #0a0f1c; }
+.proto-ba-layer { position: absolute; inset: 0; }
+.proto-ba-after .proto-img { height: 100%; object-fit: cover; border: none; border-radius: 0; }
+.proto-ba-after .proto-ph { height: 100%; border: none; }
+.proto-ba-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent-primary, #00d4ff); box-shadow: 0 0 10px var(--accent-primary, #00d4ff); pointer-events: none; }
+#proto-ba-range { width: 100%; margin-top: 12px; }
+
+/* Figma embed + Wizard of Oz */
+.proto-figma { width: 100%; height: 360px; border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 8px; background: #0a0f1c; }
+.proto-woz { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+/* Respect the A2 motion settings: nothing here animates, so nothing to turn off. */

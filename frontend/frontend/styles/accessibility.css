@@ -1,0 +1,169 @@
+/* ============================================================
+   SpaceExplorer 2.0 — Module A2: Settings & Accessibility
+   Load this AFTER your main stylesheet so it can override it.
+
+   IMPORTANT: the variable names below (--bg-primary, --text-primary ...)
+   must match the names in your main CSS :root block. Open your main CSS,
+   look at :root { ... } and rename any line below that doesn't match.
+   ============================================================ */
+
+/* ── 1. Font scaling ───────────────────────────────────────── */
+/* settings.js sets --font-scale on <html>. All rem text follows it. */
+html {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+/* ── 2. Themes ─────────────────────────────────────────────── */
+/* "Mission Void" is your existing :root palette, so it needs no overrides. */
+
+/* High Contrast */
+:root[data-theme="high-contrast"] {
+  --bg-void: #000000;
+  --bg-primary: #000000;
+  --bg-secondary: #050811;
+  --bg-card: #050811;
+  --bg-surface: #050811;
+  --text-primary: #ffffff;
+  --text-secondary: #c2dcf7;
+  --text-dim: #9fbfe0;
+  --border: #00e5ff;
+  --border-color: #00e5ff;
+  --accent-primary: #00e5ff;
+}
+:root[data-theme="high-contrast"] .card,
+:root[data-theme="high-contrast"] .slide-panel,
+:root[data-theme="high-contrast"] .modal-box {
+  border: 1px solid #00e5ff;
+}
+
+/* Slate */
+:root[data-theme="slate"] {
+  --bg-void: #07090e;
+  --bg-primary: #07090e;
+  --bg-secondary: #141b29;
+  --bg-card: #141b29;
+  --bg-surface: #141b29;
+  --text-primary: #e6edf7;
+  --text-secondary: #9fb0c8;
+  --text-dim: #7185a1;
+  --border: rgba(56, 189, 248, 0.25);
+  --border-color: rgba(56, 189, 248, 0.25);
+  --accent-primary: #38bdf8;
+}
+
+/* Make the body follow the theme variables */
+body {
+  background-color: var(--bg-void, var(--bg-primary));
+  color: var(--text-primary);
+}
+
+/* ── 3. Visible keyboard focus (WCAG 2.4.7) ────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent-primary, #00d4ff);
+  outline-offset: 2px;
+}
+
+/* ── 4. Motion controls ────────────────────────────────────── */
+/* Animations off: stop CSS animations, make transitions instant. */
+body.animations-off *,
+body.animations-off *::before,
+body.animations-off *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+/* Elements that fade in via an animation must still be visible. */
+body.animations-off .animate-in,
+body.animations-off .page.active,
+body.animations-off .toast {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Reduced motion: minimal movement, no smooth scrolling. */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+/* Only the active page takes up space */
+.page:not(.active) {
+  display: none !important;
+}
+.page.active {
+  display: block;
+}
+
+/* ── 5. Settings page layout ───────────────────────────────── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-lg, 24px);
+}
+.settings-grid .section-title {
+  margin-bottom: var(--space-md, 16px);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 16px);
+  padding: var(--space-md, 16px) 0;
+  border-bottom: 1px solid rgba(127, 160, 200, 0.15);
+}
+.settings-row:last-child {
+  border-bottom: none;
+}
+.settings-hint {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.settings-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent-primary, #00d4ff);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── 6. Onboarding tour ────────────────────────────────────── */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9998;
+}
+.tour-highlight {
+  z-index: 9999 !important;
+  outline: 2px solid var(--accent-primary, #00d4ff);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.25), 0 0 24px rgba(0, 212, 255, 0.45);
+  border-radius: 8px;
+}
+.tour-card {
+  position: fixed;
+  z-index: 10000;
+  width: min(360px, calc(100vw - 32px));
+  padding: var(--space-lg, 20px);
+  background: var(--bg-secondary, #070b14);
+  color: var(--text-primary, #e8f4ff);
+  border: 1px solid var(--accent-primary, #00d4ff);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.tour-step-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary, #00d4ff);
+}
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-md, 16px);
+}

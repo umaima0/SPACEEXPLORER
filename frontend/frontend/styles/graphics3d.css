@@ -1,0 +1,80 @@
+/* ============================================================
+   SpaceExplorer 2.0 — Module B4: 3D Graphics Lab styles
+   Needs prototype.css too (it provides .proto-tabs, .proto-card,
+   .proto-note, .proto-list). Link this AFTER prototype.css.
+   ============================================================ */
+
+.g3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: var(--space-lg, 24px);
+  align-items: start;
+}
+@media (max-width: 1000px) { .g3-layout { grid-template-columns: 1fr; } }
+
+.g3-view { padding: var(--space-md, 16px); }
+.g3-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: #04060e;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  cursor: grab;
+  touch-action: none;            /* lets pointer drag orbit without scrolling the page */
+}
+.g3-canvas:active { cursor: grabbing; }
+.g3-stats {
+  margin-top: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--accent-primary, #00d4ff);
+}
+
+/* Controls */
+.g3-controls { padding: var(--space-md, 16px); }
+.g3-controls .section-title { margin: var(--space-md, 16px) 0 8px; }
+.g3-controls .section-title:first-child { margin-top: 0; }
+.g3-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.g3-ctl { margin-bottom: 10px; }
+.g3-ctl label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px; }
+.g3-ctl label b { color: var(--accent-primary, #00d4ff); font-family: var(--font-mono, monospace); }
+.g3-ctl input:disabled { opacity: 0.4; }
+.g3-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.g3-check { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; }
+.g3-check input { width: 18px; height: 18px; accent-color: var(--accent-primary, #00d4ff); }
+.g3-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-md, 16px); }
+
+/* Pipeline diagram (colour groups + arrows) */
+.g3-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-md, 16px); }
+.g3-chip { padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-family: var(--font-mono, monospace); border: 1px solid; }
+.g3-pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-bottom: var(--space-lg, 24px); }
+.g3-stage {
+  flex: 1 1 190px; max-width: 240px; padding: 12px;
+  border: 1px solid; border-radius: 8px; background: rgba(255, 255, 255, 0.02);
+}
+.g3-stage-n { font-family: var(--font-heading, inherit); font-size: 0.85rem; margin-bottom: 6px; }
+.g3-stage p { margin: 0 0 8px; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+.g3-stage code { font-size: 0.68rem; color: var(--text-dim, var(--text-secondary)); word-break: break-word; }
+.g3-arrow { display: flex; align-items: center; color: var(--text-dim, #7a9bbf); font-size: 1.2rem; }
+.g3-vertex   { border-color: #00d4ff; color: #00d4ff; }
+.g3-geometry { border-color: #ffd700; color: #ffd700; }
+.g3-fragment { border-color: #00ffcc; color: #00ffcc; }
+.g3-output   { border-color: #c896ff; color: #c896ff; }
+.g3-stage .g3-stage-n { color: inherit; }
+
+/* Math tab */
+.g3-mats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-md, 16px); }
+.g3-cap { font-size: 0.72rem; font-family: var(--font-mono, monospace); color: var(--accent-primary, #00d4ff); margin-bottom: 6px; }
+.g3-mat { border-collapse: collapse; width: 100%; font-family: var(--font-mono, monospace); font-size: 0.72rem; }
+.g3-mat td { border: 1px solid rgba(127, 160, 200, 0.25); padding: 4px 6px; text-align: right; }
+.g3-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg, 24px); }
+.g3-pre {
+  margin: 0; padding: 12px; overflow-x: auto; white-space: pre;
+  font-family: var(--font-mono, monospace); font-size: 0.74rem; line-height: 1.55;
+  background: rgba(0, 0, 0, 0.25); border-radius: 6px; color: var(--text-primary);
+}
+.g3-trace-in { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.g3-trace-in label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--text-secondary); }
+.g3-trace-in input { max-width: 130px; }
+.g3-swatch { display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: middle; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.4); }

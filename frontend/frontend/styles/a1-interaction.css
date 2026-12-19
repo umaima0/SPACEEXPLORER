@@ -1,0 +1,158 @@
+/* ============================================================
+   SpaceExplorer 2.0 — Module A1: Interaction Layer Styles
+   ============================================================ */
+
+.a1-toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 380px;
+}
+
+.a1-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(12, 20, 38, 0.96);
+  border: 1px solid var(--border-subtle, rgba(0, 212, 255, 0.25));
+  color: var(--text-primary, #eef6ff);
+  font-size: 0.8rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.a1-toast.success { border-left: 3px solid #00ff9d; }
+.a1-toast.warning { border-left: 3px solid #ffb020; }
+.a1-toast.error   { border-left: 3px solid #ff4d6d; }
+.a1-toast.info    { border-left: 3px solid #00d4ff; }
+
+.a1-undo-btn {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  background: rgba(0, 212, 255, 0.14);
+  color: #8ceaff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.a1-drop-target {
+  outline: 2px dashed #00d4ff !important;
+  outline-offset: 2px;
+  background: rgba(0, 212, 255, 0.08) !important;
+}
+
+.a1-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(3, 6, 15, 0.72);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+}
+
+.a1-backdrop.open { display: flex; }
+
+.a1-palette {
+  width: min(560px, 92vw);
+  border-radius: 10px;
+  background: #0b1224;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.a1-palette-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #070c18;
+  color: #eef6ff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.a1-palette-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.a1-palette-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #dcebfa;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.a1-palette-item:hover,
+.a1-palette-item.active {
+  background: rgba(0, 212, 255, 0.16);
+  color: #ffffff;
+}
+
+.a1-kbd {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ad8f5;
+}
+
+.a1-console-box {
+  width: min(680px, 94vw);
+  border-radius: 10px;
+  background: #050914;
+  border: 1px solid rgba(0, 255, 157, 0.35);
+  padding: 14px;
+  color: #d8f8e8;
+  font-family: var(--font-mono, monospace);
+}
+
+.a1-console-log {
+  height: 210px;
+  overflow-y: auto;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  padding: 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  margin-bottom: 10px;
+}
+
+.a1-console-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.a1-console-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  background: #091224;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.8rem;
+}

@@ -11,7 +11,10 @@ const PAGES = {
   'launches':     { title: 'Live Launches',              module: () => initLaunches() },
   'leaderboard':  { title: 'Leaderboard',                module: () => initLeaderboard() },
   'search':       { title: 'Search & Database',          module: () => initSearch() },
-  'login':        { title: 'Login / Register',           module: () => initLogin() }
+  'login':        { title: 'Login / Register',           module: () => initLogin() },
+  'settings':     { title: 'Settings & Accessibility',   module: () => initSettings() },
+  'prototype':    { title: 'Prototype & Design Docs',    module: () => initPrototype() },  // Module C1
+  'graphics3d':   { title: 'Graphics Lab (2D & 3D)',    module: () => initGraphics3D() }   // NEW (Module B4)
 };
 
 let currentPage = null;
