@@ -80,14 +80,6 @@
   to   { transform: translateY(-12px); opacity: 0; }
 }
 
-/* ── Flip Digit (countdown) ─────────────────────────────────── */
-@keyframes flip-digit {
-  0%   { transform: rotateX(0deg);   }
-  50%  { transform: rotateX(90deg);  }
-  51%  { transform: rotateX(-90deg); }
-  100% { transform: rotateX(0deg);   }
-}
-
 /* ── Spin ───────────────────────────────────────────────────── */
 @keyframes spin {
   from { transform: rotate(0deg); }

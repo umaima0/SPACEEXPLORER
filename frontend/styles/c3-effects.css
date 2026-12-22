@@ -6,28 +6,34 @@
   0% {
     transform: translate(-50%, 0) scale(1) rotate(0deg);
   }
-  18% {
-    transform: translate(calc(-50% + 1.5px), -14px) scale(1.01) rotate(-0.8deg);
+  7% {
+    transform: translate(calc(-50% - 1px), 0) scale(1) rotate(-0.4deg);
   }
-  45% {
-    transform: translate(calc(-50% - 1px), -78px) scale(0.97) rotate(1.4deg);
+  13% {
+    transform: translate(calc(-50% + 1px), -3px) scale(1.01) rotate(0.3deg);
   }
-  78% {
-    transform: translate(-50%, -175px) scale(0.88) rotate(-0.6deg);
+  30% {
+    transform: translate(-50%, -34px) scale(1) rotate(0deg);
+  }
+  56% {
+    transform: translate(-50%, -128px) scale(0.94) rotate(0deg);
+  }
+  82% {
+    transform: translate(-50%, -238px) scale(0.86) rotate(0deg);
   }
   100% {
-    transform: translate(-50%, -250px) scale(0.76) rotate(0deg);
+    transform: translate(-50%, -320px) scale(0.78) rotate(0deg);
   }
 }
 
 @keyframes c3PlumePulse {
   0%, 100% {
-    transform: translateX(-50%) scaleY(1) scaleX(1);
-    opacity: 0.95;
+    transform: scaleY(0.88) scaleX(0.92);
+    opacity: 0.82;
   }
   50% {
-    transform: translateX(-50%) scaleY(1.22) scaleX(0.92);
-    opacity: 1;
+    transform: scaleY(1.12) scaleX(1.04);
+    opacity: 0.98;
   }
 }
 
@@ -75,6 +81,7 @@
   align-items: center;
   z-index: 3;
   will-change: transform;
+  transform-origin: center bottom;
 }
 
 .c3-rocket-actor.launching {
@@ -85,24 +92,50 @@
 }
 
 .c3-rocket-body {
-  font-size: 2.3rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.55));
+  width: 48px;
+  height: 96px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 8px rgba(148, 190, 220, 0.28));
+}
+
+.c3-rocket-body svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .c3-exhaust-cone {
-  width: 14px;
-  height: 36px;
-  margin-top: -4px;
-  border-radius: 0 0 12px 12px;
-  background: linear-gradient(180deg, #fff7c2 0%, #ff9d2e 45%, rgba(255, 68, 20, 0) 100%);
+  position: relative;
+  width: 30px;
+  height: 52px;
+  margin-top: -1px;
+  clip-path: polygon(18% 0, 82% 0, 100% 66%, 50% 100%, 0 66%);
+  background: linear-gradient(180deg, #fff 0%, #fff4bf 12%, #ffbd4a 42%, #f15a24 76%, rgba(239, 68, 68, 0.04) 100%);
   transform-origin: top center;
-  transform: translateX(-50%) scaleY(0.45);
-  opacity: 0.45;
+  transform: scaleY(0.24);
+  opacity: 0.2;
+  filter: drop-shadow(0 0 7px rgba(255, 139, 43, 0.7));
+}
+
+.c3-exhaust-core {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8px;
+  height: 72%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff 0%, #fff5c4 32%, rgba(255, 190, 82, 0) 100%);
+  filter: blur(1px);
 }
 
 .c3-rocket-actor.launching .c3-exhaust-cone {
-  animation: c3PlumePulse 0.14s ease-in-out infinite;
+  animation: c3PlumePulse 0.18s ease-in-out infinite alternate;
+  opacity: 1;
+}
+
+.c3-rocket-actor.launching .c3-rocket-body {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 12px rgba(255, 161, 67, 0.42));
 }
 
 .c3-controls-bar {

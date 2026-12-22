@@ -75,11 +75,9 @@ Built a complete, multi-page frontend for **"Mission Control: Space Explorer"** 
 2. Active Missions
 3. Crew Roster
 4. Discovery Log
-5. Observation Log 
-6. Live Launches 
-7. Leaderboard 
-8. Search & Database
-9. Settings / Profile 
+5. Observation Log
+6. Leaderboard
+7. Settings / Profile
 
 Each nav item has: an SVG icon, a label, and an active state with a left cyan border glow and highlighted background.
 
@@ -208,28 +206,7 @@ More compact than discovery cards. Shows: object observed (e.g., "Jupiter"), equ
 
 ---
 
-#### Page 6: Live Launches 
-
-This page is designed to look like a real launch operations display.
-
-**Hero countdown:** A large, centered countdown timer for the next upcoming launch. Design it like a digital clock — each digit in its own segmented box, styled with JetBrains Mono in a large font size. Shows mission name above, rocket name and launch site below. Counts down live.
-
-**Launch cards grid:** Cards for 5–8 upcoming/recent launches (use hardcoded realistic placeholder data — SpaceX Falcon 9, Artemis, Starship, etc.). Each card:
-- Launch provider logo placeholder (just a circle with initials)
-- Mission name + rocket name
-- Launch site (e.g., Kennedy Space Center, LC-39A)
-- NET (No Earlier Than) date in large JetBrains Mono
-- Status: GO FOR LAUNCH (green pulsing), HOLD (amber), SCRUBBED (red), LAUNCHED (blue)
-- A "T-minus" mini countdown if within 7 days
-- "Follow Launch" bookmark toggle button (toggles a star icon, saves to localStorage)
-
-**Recent launches section:** A horizontal scrolling row of past launches with success/failure status and a brief outcome note.
-
-**Bottom — Launch calendar:** A simple CSS-drawn calendar grid for the current month with dots on launch dates. Hovering a dot shows a tooltip (Tippy.js) with the mission name.
-
----
-
-#### Page 7: Leaderboard 
+#### Page 6: Leaderboard
 
 **Hero podium:** Top 3 users displayed on a visual podium (1st place center and tallest, 2nd left, 3rd right). Each position shows: rank number, user avatar (circle with initials), username, and total points. Gold/Silver/Bronze color theming. CSS-animated confetti-style particles on the gold position.
 
@@ -252,23 +229,7 @@ This page is designed to look like a real launch operations display.
 
 ---
 
-#### Page 8: Search & Database
-
-**Search hero:** A large centered search input with a glowing border, placeholder text "Search missions, crew, discoveries...", and animated typing effect in the placeholder that cycles through example queries. Below it, category filter pills: ALL / MISSIONS / CREW / DISCOVERIES / OBSERVATIONS.
-
-**Results:** Appear below the search bar as the user types (debounced at 300ms). Results are grouped by category with a count. Each result row shows type icon, name, a brief description, and a "View" button.
-
-**Full database tables section:** Below the search, tabbed view of all data tables:
-- Missions table
-- Astronauts table
-- Discoveries table
-- Observations table
-
-Each table: sortable headers, live filter input, column visibility toggle, export button (generates a simple CSV from the table data using JS), pagination.
-
----
-
-#### Page 9: Login / Register screen
+#### Page 7: Login / Register screen
 
 Even though the backend auth (Module 4) isn't built yet, build the full UI.
 
@@ -324,7 +285,6 @@ Since the backend is not connected yet, build a full **mock data layer** in a fi
 - `MOCK_ASTRONAUTS` array: 12 astronauts with names, ranks, specialties, experience years, and assigned missions
 - `MOCK_DISCOVERIES` array: 10 discoveries with all fields filled in
 - `MOCK_OBSERVATIONS` array: 8 observations with realistic sky-watching data
-- `MOCK_LAUNCHES` array: 6 upcoming + 4 recent launches with realistic rocket names and launch sites
 - `MOCK_LEADERBOARD` array: 15 users with usernames, points, and breakdown
 
 All pages must read from these arrays. All add forms must push to the arrays and re-render the relevant list. This makes the UI fully functional end-to-end before the backend exists. Use `localStorage` to persist any user-added data between page refreshes.
@@ -350,16 +310,15 @@ frontend/
 │   ├── api.js          ← data access layer (mock)
 │   ├── components.js   ← toast, modal, panel, skeleton, empty state functions
 │   ├── charts.js       ← all Chart.js initializations
-│   ├── countdown.js    ← timer logic (used on dashboard + launches page)
+│   ├── countdown.js    ← mission clock and mission-card countdown timers
 │   └── pages/
 │       ├── dashboard.js
 │       ├── missions.js
 │       ├── crew.js
 │       ├── discoveries.js
 │       ├── observations.js
-│       ├── launches.js
 │       ├── leaderboard.js
-│       └── search.js
+│       └── leaderboard.js
 └── assets/
     └── (no images— all visuals are CSS/SVG)
 ```

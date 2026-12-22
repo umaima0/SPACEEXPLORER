@@ -54,8 +54,10 @@
 .proto-frame p { margin: 0; }
 
 /* Sketch / wireframe / real trio */
-.proto-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg, 24px); }
+.proto-trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg, 24px); }
 .proto-trio .proto-card { margin-bottom: 0; }
+.proto-real-screen { grid-column: 1 / -1; }
+.proto-real-screen .proto-img { width: 100%; max-height: min(65vh, 620px); object-fit: contain; object-position: center; background: #0a0f1c; }
 .proto-img { width: 100%; border-radius: 6px; display: block; border: 1px solid rgba(0, 212, 255, 0.2); }
 .proto-ph {
   display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; text-align: center;
@@ -92,15 +94,20 @@
 }
 
 /* Before/after slider */
-.proto-ba { position: relative; height: 340px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.3); background: #0a0f1c; }
+.proto-ba { position: relative; width: 100%; aspect-ratio: 2.2; max-height: min(65vh, 620px); border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.3); background: #0a0f1c; }
 .proto-ba-layer { position: absolute; inset: 0; }
-.proto-ba-after .proto-img { height: 100%; object-fit: cover; border: none; border-radius: 0; }
+.proto-ba-after .proto-img { width: 100%; height: 100%; object-fit: contain; object-position: center; border: none; border-radius: 0; }
 .proto-ba-after .proto-ph { height: 100%; border: none; }
 .proto-ba-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent-primary, #00d4ff); box-shadow: 0 0 10px var(--accent-primary, #00d4ff); pointer-events: none; }
 #proto-ba-range { width: 100%; margin-top: 12px; }
 
-/* Figma embed + Wizard of Oz */
-.proto-figma { width: 100%; height: 360px; border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 8px; background: #0a0f1c; }
+@media (max-width: 700px) {
+  .proto-trio { grid-template-columns: minmax(0, 1fr); }
+  .proto-real-screen { grid-column: auto; }
+  .proto-ba { aspect-ratio: 1.5; }
+}
+
+/* Wizard of Oz */
 .proto-woz { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 
 /* Respect the A2 motion settings: nothing here animates, so nothing to turn off. */

@@ -5,8 +5,6 @@
 
 // ── 1. EDIT THIS: your own links and folder ──────────────────
 const PROTO_CONFIG = {
-  figmaWireframesUrl: '',   // paste your Figma "Share > Copy link" for the wireframes file
-  figmaPrototypeUrl: '',    // paste the Figma link of the clickable prototype (Present mode)
   assetPath: 'assets/prototype/'   // folder for your sketch photos + screenshots
 };
 
@@ -39,9 +37,7 @@ const PROTO_SCOPE = [
   { page: 'Discovery Log',type: 'Vertical',   detail: 'Add, filter, share, delete. Full flow works.' },
   { page: 'Observation Log', type: 'Vertical',detail: 'Add, rate, delete, chart updates. Full flow works.' },
   { page: 'Dashboard',    type: 'Horizontal', detail: 'Shows data from every feature, but only reads it.' },
-  { page: 'Launches',     type: 'Horizontal', detail: 'Follow / unfollow only. Launch data is fixed.' },
   { page: 'Leaderboard',  type: 'Horizontal', detail: 'Static scores. Nothing updates them yet.' },
-  { page: 'Search',       type: 'Horizontal', detail: 'Read-only search and CSV export across all data.' },
   { page: 'Login',        type: 'Horizontal', detail: 'Looks real, but uses a fake 1.5 s delay. There is no real authentication.' }
 ];
 
@@ -165,7 +161,7 @@ function protoTabOverview() {
       <div class="card card-brackets proto-card">
         <div class="section-title">Horizontal vs vertical</div>
         <ul class="proto-list">
-          <li><b>Horizontal:</b> many features, but shallow (Dashboard, Launches, Leaderboard).</li>
+          <li><b>Horizontal:</b> many features, but shallow (Dashboard, Leaderboard).</li>
           <li><b>Vertical:</b> one feature all the way down (Missions, Crew).</li>
           <li>See the <b>Scope</b> tab for the full map.</li>
         </ul>
@@ -212,7 +208,7 @@ function protoTabScreens() {
     <div class="proto-trio">
       <div class="card proto-card"><div class="proto-cap">1. Paper sketch (low)</div>${protoImg(`sketch-${s.id}.jpg`, 'Paper sketch: ' + s.title)}</div>
       <div class="card proto-card"><div class="proto-cap">2. Wireframe (medium)</div><div class="proto-wf-box">${protoWireframe(s.id)}</div></div>
-      <div class="card proto-card"><div class="proto-cap">3. Real app (high)</div>${protoImg(`real-${s.id}.png`, 'Screenshot: ' + s.title)}
+      <div class="card proto-card proto-real-screen"><div class="proto-cap">3. Real app (high)</div>${protoImg(`real-${s.id}.png`, 'Real app screenshot: ' + s.title)}
         <button type="button" class="btn btn-secondary btn-sm" data-open="${s.page}" style="margin-top:8px">Open this screen</button></div>
     </div>
 
@@ -263,23 +259,6 @@ function protoTabRationale() {
     </div>`;
 }
 
-function protoTabFigma() {
-  const block = (title, url, hint) => `
-    <div class="card card-brackets proto-card">
-      <div class="section-title">${title}</div>
-      ${url
-        ? `<iframe class="proto-figma" src="https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}" allowfullscreen title="${title}"></iframe>
-           <a class="btn btn-secondary btn-sm" href="${url}" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">Open in Figma</a>`
-        : `<div class="proto-ph"><strong>No link yet</strong><span>${hint}</span></div>`}
-    </div>`;
-  return `
-    <div class="proto-grid">
-      ${block('Figma wireframes', PROTO_CONFIG.figmaWireframesUrl, 'Paste your link into <code>PROTO_CONFIG.figmaWireframesUrl</code> in prototype.js.')}
-      ${block('Clickable prototype', PROTO_CONFIG.figmaPrototypeUrl, 'Paste your link into <code>PROTO_CONFIG.figmaPrototypeUrl</code> in prototype.js.')}
-    </div>
-    <p class="proto-note">In Figma, set file sharing to "Anyone with the link can view" or the embed will not load.</p>`;
-}
-
 function protoTabWoz() {
   return `
     <div class="card card-brackets proto-card">
@@ -310,7 +289,6 @@ const PROTO_TABS = [
   { id: 'screens',   label: 'Key screens', render: protoTabScreens },
   { id: 'scope',     label: 'Scope',     render: protoTabScope },
   { id: 'rationale', label: 'Rationale', render: protoTabRationale },
-  { id: 'figma',     label: 'Figma',     render: protoTabFigma },
   { id: 'woz',       label: 'Wizard of Oz', render: protoTabWoz }
 ];
 

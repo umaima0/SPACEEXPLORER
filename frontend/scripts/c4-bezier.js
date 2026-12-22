@@ -92,12 +92,18 @@
               <defs>
                 <linearGradient id="c4HullGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#f8fafc" />
-                  <stop offset="55%" stop-color="#cbd5e1" />
-                  <stop offset="100%" stop-color="#64748b" />
+                  <stop offset="42%" stop-color="#e2e8f0" />
+                  <stop offset="72%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
                 </linearGradient>
                 <linearGradient id="c4NoseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="100%" stop-color="#0284c7" />
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+                <linearGradient id="c4BoosterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="50%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#475569" />
                 </linearGradient>
                 <linearGradient id="c4FlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#fef08a" />
@@ -106,19 +112,32 @@
                 </linearGradient>
               </defs>
               <!-- Exhaust plume -->
-              <path class="c4-flame-outer" d="M18 42 Q24 63 24 64 Q24 63 30 42 Z" fill="url(#c4FlameGrad)" />
-              <path class="c4-flame-core" d="M20.5 42 L24 56 L27.5 42 Z" fill="#fef9c3" />
-              <!-- Side fins -->
-              <path d="M16 32 L8 43 L17 41 Z" fill="#f43f5e" />
-              <path d="M32 32 L40 43 L31 41 Z" fill="#be123c" />
-              <!-- Main fuselage -->
-              <rect x="17" y="16" width="14" height="26" rx="3" fill="url(#c4HullGrad)" />
-              <!-- Nose cone -->
-              <path d="M17 17 Q24 2 24 2 Q24 2 31 17 Z" fill="url(#c4NoseGrad)" />
-              <!-- Accent band & porthole -->
-              <rect x="17" y="34" width="14" height="3.5" fill="#0ea5e9" />
-              <circle cx="24" cy="24.5" r="3.6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4" />
-              <circle cx="23" cy="23.5" r="1.2" fill="#e0f2fe" />
+              <path class="c4-flame-outer" d="M17 45 Q20 57 24 64 Q28 57 31 45 Z" fill="url(#c4FlameGrad)" />
+              <path class="c4-flame-core" d="M21 45 L24 57 L27 45 Z" fill="#fef9c3" />
+              <!-- Strap-on boosters -->
+              <path d="M11 27 L14 20 L17 27 V43 L14 47 L11 43 Z"
+                fill="url(#c4BoosterGrad)" stroke="#cbd5e1" stroke-width="0.7" />
+              <path d="M31 27 L34 20 L37 27 V43 L34 47 L31 43 Z"
+                fill="url(#c4BoosterGrad)" stroke="#64748b" stroke-width="0.7" />
+              <path d="M11.5 34 H16.5 M31.5 34 H36.5" stroke="#ef4444" stroke-width="1.2" />
+              <!-- Booster and core fins -->
+              <path d="M11 38 L7 47 L8 50 L16 46" fill="#b91c1c" stroke="#fecaca" stroke-width="0.6" />
+              <path d="M37 38 L41 47 L40 50 L32 46" fill="#991b1b" stroke="#fecaca" stroke-width="0.6" />
+              <!-- Core stage and interstage -->
+              <path d="M17 17 H31 V42 Q31 45 28 47 H20 Q17 45 17 42 Z"
+                fill="url(#c4HullGrad)" stroke="#f8fafc" stroke-width="0.7" />
+              <path d="M18 34 H30 V37 H18 Z" fill="#475569" />
+              <path d="M18 35 H30" stroke="#fbbf24" stroke-width="0.8" />
+              <path d="M20 20 V32 M28 20 V32" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" />
+              <path d="M21 39 H27" stroke="#334155" stroke-width="1" />
+              <!-- Payload fairing -->
+              <path d="M17 18 Q20 7 24 2 Q28 7 31 18 Z"
+                fill="url(#c4NoseGrad)" stroke="#f8fafc" stroke-width="0.7" />
+              <path d="M20 13 Q24 5 24 4" fill="none" stroke="#fff" stroke-opacity="0.65" stroke-width="0.8" />
+              <!-- Multi-nozzle engine skirt -->
+              <path d="M18 44 H30 L29 49 H25 L24 46 L23 49 H19 Z"
+                fill="#334155" stroke="#cbd5e1" stroke-width="0.7" />
+              <path d="M19 46 H22 M26 46 H29" stroke="#f8fafc" stroke-width="0.7" />
             </svg>
           </div>
         </div>

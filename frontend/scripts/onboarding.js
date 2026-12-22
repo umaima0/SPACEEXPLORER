@@ -8,7 +8,7 @@ const ONBOARDING_STEPS = [
   {
     selector: '#sidebar',
     title: 'Mission Navigation',
-    desc: 'Navigate across Mission Control, Active Missions, Crew Roster, Logs, Launches, Leaderboard, Search, Login, and Settings.'
+    desc: 'Navigate across Mission Control, Active Missions, Crew Roster, Logs, Leaderboard, Login, and Settings.'
   },
   {
     selector: '#header',

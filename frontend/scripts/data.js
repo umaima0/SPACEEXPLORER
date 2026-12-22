@@ -52,21 +52,6 @@ const DEFAULT_OBSERVATIONS = [
   { id: 8, object: 'Hercules Cluster (M13)', objectType: 'Star', datetime: '2026-03-18T23:30:00', location: 'Katas Raj, Punjab', equipment: 'Celestron 8-inch SCT', seeing: 'good', bortle: 5, notes: 'Resolution to individual stars at edge of cluster at 200x. Propeller asterism visible. Counted ~400 stars resolved.', rating: 4 }
 ];
 
-const DEFAULT_LAUNCHES = [
-  { id: 1, mission: 'Starship IFT-9', rocket: 'Starship / Super Heavy', provider: 'SpaceX', site: 'Starbase, Texas', netDate: '2026-04-10', status: 'go', missionType: 'Test Flight', outcome: null },
-  { id: 2, mission: 'Artemis IV SLS', rocket: 'Space Launch System Block 1B', provider: 'NASA', site: 'Kennedy Space Center, LC-39B', netDate: '2026-05-22', status: 'go', missionType: 'Crewed Lunar', outcome: null },
-  { id: 3, mission: 'Falcon 9 — Starlink G12', rocket: 'Falcon 9 Block 5', provider: 'SpaceX', site: 'Cape Canaveral, SLC-40', netDate: '2026-03-28', status: 'go', missionType: 'Satellite Deploy', outcome: null },
-  { id: 4, mission: 'New Glenn — Pathfinder 3', rocket: 'New Glenn', provider: 'Blue Origin', site: 'Cape Canaveral, LC-36', netDate: '2026-04-18', status: 'hold', missionType: 'Commercial Payload', outcome: null },
-  { id: 5, mission: 'Vulcan Centaur VC2S', rocket: 'Vulcan Centaur', provider: 'ULA', site: 'Cape Canaveral, SLC-41', netDate: '2026-05-05', status: 'go', missionType: 'National Security', outcome: null },
-  { id: 6, mission: 'ISRO GSLV-F16 OneWeb', rocket: 'GSLV Mk III', provider: 'ISRO', site: 'Satish Dhawan SC, SLP', netDate: '2026-06-01', status: 'go', missionType: 'Satellite Deploy', outcome: null },
-  { id: 7, mission: 'Falcon Heavy — Psyche Relay', rocket: 'Falcon Heavy', provider: 'SpaceX', site: 'Kennedy Space Center, LC-39A', netDate: '2026-04-30', status: 'scrubbed', missionType: 'Deep Space', outcome: null },
-  // Recent launches
-  { id: 8, mission: 'Starlink G11-2', rocket: 'Falcon 9', provider: 'SpaceX', site: 'Vandenberg SFB', netDate: '2026-03-10', status: 'launched', missionType: 'Satellite Deploy', outcome: 'All 23 Starlink V3 satellites successfully deployed.' },
-  { id: 9, mission: 'Progress MS-29', rocket: 'Soyuz-2.1a', provider: 'Roscosmos', site: 'Baikonur, Site 31', netDate: '2026-03-02', status: 'launched', missionType: 'Cargo', outcome: 'Docked to ISS Pirs module after 2-orbit rendezvous.' },
-  { id: 10, mission: 'Ariane 6 — EutelSat M21', rocket: 'Ariane 6', provider: 'ArianeGroup', site: 'Kourou ELA-4', netDate: '2026-02-14', status: 'launched', missionType: 'Commercial GEO', outcome: 'Successful GTO insertion. Spacecraft separated nominally.' },
-  { id: 11, mission: 'Atlas V — JPSS-3', rocket: 'Atlas V 401', provider: 'ULA', site: 'Vandenberg SFB, SLC-3E', netDate: '2026-02-01', status: 'launched', missionType: 'Earth Science', outcome: 'Weather satellite delivered to 824km SSO. All instruments nominal.' }
-];
-
 const DEFAULT_LEADERBOARD = [
   { id: 1, username: 'StarCaptain_Elena', points: 4850, missions: 1200, discoveries: 2100, observations: 900, community: 650, level: 'admiral', lastActive: '2026-03-24' },
   { id: 2, username: 'NebulaHunter_X', points: 4220, missions: 900, discoveries: 1800, observations: 1100, community: 420, level: 'admiral', lastActive: '2026-03-23' },
@@ -102,6 +87,4 @@ let MISSIONS     = loadData('se_missions', DEFAULT_MISSIONS);
 let ASTRONAUTS   = loadData('se_astronauts', DEFAULT_ASTRONAUTS);
 let DISCOVERIES  = loadData('se_discoveries', DEFAULT_DISCOVERIES);
 let OBSERVATIONS = loadData('se_observations', DEFAULT_OBSERVATIONS);
-let LAUNCHES     = loadData('se_launches', DEFAULT_LAUNCHES);
 let LEADERBOARD  = loadData('se_leaderboard', DEFAULT_LEADERBOARD);
-let FOLLOWED_LAUNCHES = loadData('se_followed_launches', []);
